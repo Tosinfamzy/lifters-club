@@ -4,24 +4,37 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "env": {
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cHJvZm91bmQtY2l2ZXQtOTcuY2xlcmsuYWNjb3VudHMuZGV2JA",
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+      }
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
-      "distribution": "internal",
+      "distribution": "internal"
+    },
+    "development-simulator": {
+      "extends": "development",
       "ios": {
         "simulator": true
       }
     },
     "preview": {
+      "extends": "base",
       "distribution": "internal",
-      "ios": {
-        "simulator": true
-      },
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.theliftersclub.com"
       }
     },
     "production": {
+      "extends": "base",
       "distribution": "store",
+      "autoIncrement": true,
       "ios": {
         "resourceClass": "m-medium"
       },
@@ -29,9 +42,11 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.theliftersclub.com",
-        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "@clerk_publishable_key"
+        "EXPO_PUBLIC_API_URL": "https://api.theliftersclub.com"
       }
     }
+  },
+  "submit": {
+    "production": {}
   }
 }
