@@ -12,7 +12,11 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "start:dev-client": "expo start --dev-client",
+    "build:ios:dev": "eas build --profile development --platform ios",
+    "build:ios:prod": "eas build --profile production --platform ios",
+    "submit:ios": "eas submit --profile production --platform ios --latest"
   },
   "dependencies": {
     "@clerk/clerk-expo": "^2.19.20",
@@ -25,9 +29,11 @@
     "expo": "~54.0.32",
     "expo-auth-session": "~7.0.10",
     "expo-constants": "~18.0.13",
+    "expo-dev-client": "~6.0.21",
     "expo-linking": "~8.0.11",
     "expo-router": "~6.0.22",
     "expo-secure-store": "~15.0.8",
+    "expo-splash-screen": "~31.0.13",
     "expo-status-bar": "~3.0.9",
     "expo-web-browser": "~15.0.10",
     "lucide-react-native": "^0.563.0",
